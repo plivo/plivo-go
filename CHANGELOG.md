@@ -1,5 +1,5 @@
 # Change Log
-## [7.62.0](https://github.com/plivo/plivo-go/tree/v7.62.0) (2026-12-16)
+## [7.62.0](https://github.com/plivo/plivo-go/tree/v7.62.0) (2026-12-17)
 **Feature - Auth+ for 10DLC brands**
 - Added `Brand.TriggerAuthplus(brandID, BrandAuthplusParams{BusinessContactEmail: ...})` to start Auth+ for a brand, and `Brand.ResendAuthplus(brandID)` to resend the PIN email
 - `Brand.Get` and `Brand.List` responses now include `AuthplusStatus` and `BusinessContactEmail`
