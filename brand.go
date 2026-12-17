@@ -18,6 +18,21 @@ type BrandCreationResponse struct {
 	Message string `json:"message,omitempty"`
 }
 
+type BrandAuthplusParams struct {
+	BusinessContactEmail string `json:"business_contact_email,omitempty" url:"business_contact_email,omitempty"`
+}
+
+type BrandAuthplusResponse struct {
+	ApiID          string `json:"api_id,omitempty"`
+	Message        string `json:"message,omitempty"`
+	AuthplusStatus string `json:"authplus_status,omitempty"`
+}
+
+type BrandAuthplusResendResponse struct {
+	ApiID   string `json:"api_id,omitempty"`
+	Message string `json:"message,omitempty"`
+}
+
 type BrandUsecaseResponse struct {
 	ApiID    string    `json:"api_id,omitempty"`
 	Usecases []Usecase `json:"use_cases"`
@@ -71,6 +86,9 @@ type Brand struct {
 	AuthorizedContact  AuthorizedContact `json:"authorized_contact,omitempty"`
 	DeclinedReasons    []TCRErrorDetail  `json:"declined_reasons,omitempty"`
 	CreatedAt          string            `json:"created_at,omitempty"`
+
+	AuthplusStatus       string `json:"authplus_status,omitempty"`
+	BusinessContactEmail string `json:"business_contact_email,omitempty"`
 }
 
 type BrandDeleteResponse struct {
@@ -84,6 +102,9 @@ type BrandListParams struct {
 	Status *string `json:"status,omitempty"`
 	Limit  int     `url:"limit,omitempty"`
 	Offset int     `url:"offset,omitempty"`
+
+	// Comma-separated, e.g. "REQUIRED,FAILED"
+	AuthplusStatus *string `url:"authplus_status,omitempty"`
 }
 
 type Address struct {
@@ -154,6 +175,33 @@ func (service *BrandService) Usecases(brandID string) (response *BrandUsecaseRes
 		return
 	}
 	response = &BrandUsecaseResponse{}
+	err = service.client.ExecuteRequest(req, response)
+	return
+}
+
+// TriggerAuthplus starts Auth+ for a brand: the business contact email gets a PIN to verify.
+// Without BusinessContactEmail, the email on the brand's profile is used.
+//
+// Charged when accepted. If the call times out or returns a 500, check
+// AuthplusStatus with Get before calling again: Auth+ may have started.
+func (service *BrandService) TriggerAuthplus(brandID string, params BrandAuthplusParams) (response *BrandAuthplusResponse, err error) {
+	req, err := service.client.NewRequest("POST", params, "10dlc/Brand/%s/authplus", brandID)
+	if err != nil {
+		return
+	}
+	response = &BrandAuthplusResponse{}
+	err = service.client.ExecuteRequest(req, response)
+	return
+}
+
+// ResendAuthplus resends the Auth+ PIN email while Auth+ is in progress.
+// The previous PIN stops working. Free, and allowed an hour after the last PIN email.
+func (service *BrandService) ResendAuthplus(brandID string) (response *BrandAuthplusResendResponse, err error) {
+	req, err := service.client.NewRequest("POST", nil, "10dlc/Brand/%s/authplus/resend", brandID)
+	if err != nil {
+		return
+	}
+	response = &BrandAuthplusResendResponse{}
 	err = service.client.ExecuteRequest(req, response)
 	return
 }

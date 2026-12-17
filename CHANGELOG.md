@@ -1,4 +1,11 @@
 # Change Log
+## [7.62.0](https://github.com/plivo/plivo-go/tree/v7.62.0) (2026-12-17)
+**Feature - Auth+ for 10DLC brands**
+- Added `Brand.TriggerAuthplus(brandID, BrandAuthplusParams{BusinessContactEmail: ...})` to start Auth+ for a brand, and `Brand.ResendAuthplus(brandID)` to resend the PIN email
+- `Brand.Get` and `Brand.List` responses now include `AuthplusStatus` and `BusinessContactEmail`
+- Added optional `AuthplusStatus` filter to `BrandListParams`
+- Includes the 7.61.0 changes below (Caller Reputation fields on Profile update). `go get` can't find v7.61.0, so use v7.62.0 to get them
+
 ## [7.61.0](https://github.com/plivo/plivo-go/tree/v7.61.0) (2026-08-19)
 **Feature - Caller Reputation profile-first API**
 - Added optional `EnableCallerReputation`, `CallerReputationCarriers`, `URL` and `Method` fields to `UpdateProfileRequestParams`, serialized to the `enable_caller_reputation`, `caller_reputation_carriers`, `url` and `method` wire keys on Profile update
