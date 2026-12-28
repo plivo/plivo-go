@@ -1,4 +1,8 @@
 # Change Log
+## [7.62.1](https://github.com/plivo/plivo-go/tree/v7.62.1) (2026-12-28)
+**Bug Fix - Campaign `ResellerID` JSON key**
+- Removed a leading space from the `reseller_id` key in `CampaignCreationParams` and `CampaignUpdateParams`
+
 ## [7.62.0](https://github.com/plivo/plivo-go/tree/v7.62.0) (2026-12-17)
 **Feature - Auth+ for 10DLC brands**
 - Added `Brand.TriggerAuthplus(brandID, BrandAuthplusParams{BusinessContactEmail: ...})` to start Auth+ for a brand, and `Brand.ResendAuthplus(brandID)` to resend the PIN email

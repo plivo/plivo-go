@@ -1,6 +1,7 @@
 package plivo
 
 import (
+	"encoding/json"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -330,4 +331,20 @@ func TestCampaign_Delete(t *testing.T) {
 	client.httpClient = cl
 
 	assertRequest(t, "DELETE", "10dlc/Campaign/%s", CampaignID)
+}
+
+func TestCampaignParams_ResellerIDKey(t *testing.T) {
+	for name, params := range map[string]interface{}{
+		"create": CampaignCreationParams{ResellerID: "R1"},
+		"update": CampaignUpdateParams{ResellerID: "R1"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			raw, err := json.Marshal(params)
+			require.NoError(t, err)
+			var body map[string]interface{}
+			require.NoError(t, json.Unmarshal(raw, &body))
+			require.Equal(t, "R1", body["reseller_id"])
+			require.NotContains(t, body, " reseller_id")
+		})
+	}
 }
