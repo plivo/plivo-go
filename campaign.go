@@ -14,7 +14,7 @@ type CampaignCreationParams struct {
 	CampaignAlias      *string   `json:"campaign_alias,omitempty" url:"campaign_alias,omitempty"`
 	Vertical           string    `json:"vertical" url:"vertical"`
 	Usecase            string    `json:"usecase" url:"usecase"`
-	ResellerID         string    `json:" reseller_id,omitempty" url:" reseller_id,omitempty"`
+	ResellerID         string    `json:"reseller_id,omitempty" url:"reseller_id,omitempty"`
 	SubUsecases        *[]string `json:"sub_usecases" url:"sub_usecases"`
 	Description        string    `json:"description,omitempty" url:"description,omitempty"`
 	EmbeddedLink       *bool     `json:"embedded_link,omitempty" url:"embedded_link,omitempty"`
@@ -44,7 +44,7 @@ type CampaignCreationParams struct {
 }
 
 type CampaignUpdateParams struct {
-	ResellerID              string `json:" reseller_id,omitempty" url:" reseller_id,omitempty"`
+	ResellerID              string `json:"reseller_id,omitempty" url:"reseller_id,omitempty"`
 	Description             string `json:"description,omitempty" url:"description,omitempty"`
 	Sample1                 string `json:"sample1" url:"sample1"`
 	Sample2                 string `json:"sample2,omitempty" url:"sample2,omitempty"`
